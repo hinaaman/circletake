@@ -1,0 +1,51 @@
+name: circletake
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: circletake
+      POSTGRES_PASSWORD: circletake
+      POSTGRES_DB: circletake
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U circletake -d circletake"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # MinIO stopped publishing free images in Oct 2025; Chainguard's build is free and drop-in.
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: circletake
+      MINIO_ROOT_PASSWORD: circletake-secret
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/9000"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # One-shot: creates the bucket, then exits.
+  minio-init:
+    image: cgr.dev/chainguard/minio-client:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MC_HOST_local: http://circletake:circletake-secret@minio:9000
+    command: ["mb", "--ignore-existing", "local/circletake"]
+    restart: on-failure:10
+
+volumes:
+  pgdata:
+  miniodata:
