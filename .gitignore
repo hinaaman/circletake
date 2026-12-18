@@ -35,3 +35,11 @@ blob-report/
 .claude/settings.local.json
 .vercel
 *.pem
+
+# private working docs (kept locally, not published)
+REQUIREMENTS.md
+LEARNINGS.md
+CLAUDE.md
+AGENTS.md
+docs/ui-mock.html
+docs/design/
