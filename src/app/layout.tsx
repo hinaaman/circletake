@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Courier_Prime } from "next/font/google";
-import { TopBar } from "@/components/app/top-bar";
+import { TopBar } from "@/components/layout/top-bar";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 

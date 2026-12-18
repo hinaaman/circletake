@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Server-side environment, validated once at startup.
- * Import `env` only from server code (route handlers, server components, worker).
+ * Lives in src/server: never import from client components (route handlers, server components, worker).
  */
 const int = (fallback: number) => z.coerce.number().int().positive().default(fallback);
 

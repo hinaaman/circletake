@@ -1,13 +1,4 @@
+# Prettier also skips everything in .gitignore.
 pnpm-lock.yaml
-.next/
-node_modules/
-docs/ui-mock.html
 docs/brand/
 drizzle/
-playwright-report/
-test-results/
-AGENTS.md
-.claude/
-CLAUDE.md
-REQUIREMENTS.md
-LEARNINGS.md
