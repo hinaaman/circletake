@@ -1,26 +1,174 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* CircleTake is dark-only for the MVP. <html> always carries .dark so shadcn's dark: variants apply. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Tokens. Source of truth: docs/ui-mock.html (:root) and docs/brand/README.md.
+ * shadcn semantic names map onto the mock's graphite palette; app-specific tokens follow.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* mock palette */
+  --ct-bg: #2a2d33;
+  --ct-panel: #32363d;
+  --ct-panel2: #3a3f47;
+  --ct-line: #474c55;
+  --ct-line-hover: #5d636d;
+  --ct-text: #e8e9ec;
+  --ct-muted: #a1a7b0;
+  --ct-soft: #cfd2d7;
+  --ct-paper: #fbfaf6; /* script page */
+  --ct-ink: #23252a; /* text on paper / on light buttons */
+
+  /* shot status: Circled / Pick a take / Making takes / Needs a take */
+  --ct-ok: #93c9a0;
+  --ct-pick: #e6cf6e;
+  --ct-busy: #86aedd;
+  --ct-need: #7d838d;
+  --ct-danger: #e08a80; /* failed / blocked; not in the mock, picked to sit with the status pastels */
+
+  /* brand (docs/brand/README.md) */
+  --ct-brand-from: #da6547;
+  --ct-brand-to: #d5814e;
+  --ct-cream: #f1ebe2;
+  --ct-brand-ink: #191919;
+  --ct-tile: #262625;
+
+  /* shadcn semantic tokens */
+  --background: var(--ct-bg);
+  --foreground: var(--ct-text);
+  --card: var(--ct-panel);
+  --card-foreground: var(--ct-text);
+  --popover: var(--ct-panel);
+  --popover-foreground: var(--ct-text);
+  --primary: var(--ct-text); /* mock's primary button: light fill, ink text */
+  --primary-foreground: var(--ct-ink);
+  --secondary: var(--ct-panel2);
+  --secondary-foreground: var(--ct-text);
+  --muted: var(--ct-panel2);
+  --muted-foreground: var(--ct-muted);
+  --accent: var(--ct-panel2);
+  --accent-foreground: var(--ct-text);
+  --destructive: var(--ct-danger);
+  --border: var(--ct-line);
+  --input: var(--ct-line);
+  --ring: var(--ct-pick); /* mock focus ring is the pick yellow */
+  --chart-1: var(--ct-ok);
+  --chart-2: var(--ct-pick);
+  --chart-3: var(--ct-busy);
+  --chart-4: var(--ct-brand-from);
+  --chart-5: var(--ct-need);
+  --sidebar: var(--ct-panel);
+  --sidebar-foreground: var(--ct-text);
+  --sidebar-primary: var(--ct-text);
+  --sidebar-primary-foreground: var(--ct-ink);
+  --sidebar-accent: var(--ct-panel2);
+  --sidebar-accent-foreground: var(--ct-text);
+  --sidebar-border: var(--ct-line);
+  --sidebar-ring: var(--ct-pick);
+
+  --radius: 0.5rem; /* mock: 7–8px on buttons, rows and panels */
 }
 
 @theme inline {
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-script: var(--font-courier-prime), "Courier New", Courier, monospace;
+  --font-mono: var(--font-script);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* app tokens as Tailwind colours: bg-panel2, text-soft, bg-ok, border-line … */
+  --color-panel: var(--ct-panel);
+  --color-panel2: var(--ct-panel2);
+  --color-line: var(--ct-line);
+  --color-line-hover: var(--ct-line-hover);
+  --color-soft: var(--ct-soft);
+  --color-paper: var(--ct-paper);
+  --color-ink: var(--ct-ink);
+  --color-ok: var(--ct-ok);
+  --color-pick: var(--ct-pick);
+  --color-busy: var(--ct-busy);
+  --color-need: var(--ct-need);
+  --color-danger: var(--ct-danger);
+  --color-brand: var(--ct-brand-from);
+  --color-brand-to: var(--ct-brand-to);
+  --color-cream: var(--ct-cream);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 15px; /* mock body: 15px/1.5 */
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  kbd {
+    @apply border-line bg-panel text-muted-foreground rounded-sm border border-b-2 px-1.5 font-sans text-xs;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
