@@ -33,3 +33,5 @@ blob-report/
 
 # claude local settings
 .claude/settings.local.json
+.vercel
+*.pem
